@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceDoc India</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div>
+        <strong>VoiceDoc India</strong>
+        <span>Understand important messages by speaking</span>
+      </div>
+    </div>
+    <div id="modeBadge" class="status-badge">Checking demo mode…</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">VOICE-FIRST ASSISTANT</p>
+        <h1>“What does this message mean?”</h1>
+        <p class="hero-copy">
+          Speak naturally, paste a message, or upload a text document.
+          VoiceDoc explains the meaning, deadline and next steps in simple language.
+        </p>
+      </div>
+      <div class="hero-card">
+        <span>Designed for</span>
+        <strong>Seniors • First-time smartphone users • Anyone who prefers speaking</strong>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-head">
+          <div>
+            <p class="step">STEP 1</p>
+            <h2>Tell me what you received</h2>
+          </div>
+          <label class="language-label">
+            Response language
+            <select id="languageSelect">
+              <option value="en-IN">English</option>
+              <option value="hi-IN">Hindi</option>
+              <option value="ta-IN">Tamil</option>
+              <option value="te-IN">Telugu</option>
+              <option value="kn-IN">Kannada</option>
+              <option value="ml-IN">Malayalam</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="voice-area">
+          <button id="speakBtn" class="speak-button" type="button">
+            <span class="mic">●</span>
+            <span>
+              <strong id="speakLabel">Tap to speak</strong>
+              <small>Ask in your own words</small>
+            </span>
+          </button>
+          <div id="voiceStatus" class="voice-status">Microphone ready</div>
+        </div>
+
+        <div class="divider"><span>OR</span></div>
+
+        <label for="messageInput" class="field-label">Paste the message or notice</label>
+        <textarea id="messageInput" rows="8" placeholder="Example: My bank says my KYC must be updated before 15 December. What should I do?"></textarea>
+
+        <div class="file-row">
+          <label class="upload-button" for="fileInput">Upload text document</label>
+          <input id="fileInput" type="file" accept=".txt,.md,.csv,.json" />
+          <span id="fileName">No file selected</span>
+        </div>
+
+        <div class="sample-row">
+          <span>Try a demo:</span>
+          <button class="sample-btn" data-sample="bank">Bank KYC</button>
+          <button class="sample-btn" data-sample="electricity">Electricity bill</button>
+          <button class="sample-btn" data-sample="school">School notice</button>
+          <button class="sample-btn" data-sample="government">Government notice</button>
+        </div>
+
+        <button id="analyzeBtn" class="primary-button" type="button">
+          Explain this message
+        </button>
+
+        <p id="errorBox" class="error-box hidden"></p>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-head">
+          <div>
+            <p class="step">STEP 2</p>
+            <h2>Simple explanation</h2>
+          </div>
+          <button id="readBtn" class="secondary-button" type="button" disabled>🔊 Read aloud</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">◎</div>
+          <h3>Your explanation will appear here</h3>
+          <p>Speak or paste a message, then choose “Explain this message”.</p>
+        </div>
+
+        <div id="resultContent" class="hidden">
+          <div id="mixedNotice" class="notice hidden"></div>
+          <div class="result-title-row">
+            <div>
+              <span id="categoryTag" class="category-tag">MESSAGE</span>
+              <h3 id="resultTitle"></h3>
+            </div>
+            <div class="deadline-card">
+              <span>Deadline</span>
+              <strong id="deadline"></strong>
+            </div>
+          </div>
+
+          <div class="explanation-card">
+            <h4>What it means</h4>
+            <p id="summary"></p>
+          </div>
+
+          <div class="explanation-card">
+            <h4>What should I do?</h4>
+            <ol id="actions"></ol>
+          </div>
+
+          <div class="safety-note">
+            <strong>Safety note</strong>
+            <p id="note"></p>
+          </div>
+
+          <div class="confirmation">
+            <div>
+              <p class="step">CONFIRMATION</p>
+              <h3>Did I understand you correctly?</h3>
+              <p id="interpretedText"></p>
+            </div>
+            <div class="confirm-actions">
+              <button id="yesBtn" class="primary-button small" type="button">Yes, continue</button>
+              <button id="noBtn" class="secondary-button small" type="button">No, try again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklistPanel" class="panel checklist-panel hidden">
+      <div class="panel-head">
+        <div>
+          <p class="step">STEP 3</p>
+          <h2>Your action checklist</h2>
+        </div>
+        <span id="progressText">0 of 0 completed</span>
+      </div>
+      <div id="checklist"></div>
+      <div id="completeMessage" class="complete-message hidden">
+        ✓ All demo steps completed. In a full product, the user would now be guided to the verified official channel.
+      </div>
+    </section>
+
+    <section class="trust-row">
+      <div>
+        <strong>Built for uncertainty</strong>
+        <span>Unclear speech → ask again</span>
+      </div>
+      <div>
+        <strong>Accent friendly</strong>
+        <span>Browser speech recognition supports Indian locales</span>
+      </div>
+      <div>
+        <strong>Safety first</strong>
+        <span>Critical actions require confirmation</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>VoiceDoc India — hackathon prototype</span>
+    <span>Demo mode • No API key required</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
